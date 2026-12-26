@@ -19,12 +19,12 @@ permissions `books-read`, `books-write`.
   Overwrite / Keep both choice if names clash, then a progress view with Cancel (Back key
   also cancels). Work runs on a thread; the screen refreshes on a 700 ms tick.
 
-Screenshots (`docs/screenshots/`): [roots](../../docs/screenshots/files-roots.png),
-[browse](../../docs/screenshots/files-browse.png), [select](../../docs/screenshots/files-select.png),
-[copy confirm](../../docs/screenshots/files-copy-confirm.png),
-[delete confirm](../../docs/screenshots/files-delete-confirm.png),
-[progress](../../docs/screenshots/files-progress.png),
-[rename](../../docs/screenshots/files-rename.png), [details](../../docs/screenshots/files-details.png).
+Screenshots (`docs/screenshots/`): [roots](docs/screenshots/files-roots.png),
+[browse](docs/screenshots/files-browse.png), [select](docs/screenshots/files-select.png),
+[copy confirm](docs/screenshots/files-copy-confirm.png),
+[delete confirm](docs/screenshots/files-delete-confirm.png),
+[progress](docs/screenshots/files-progress.png),
+[rename](docs/screenshots/files-rename.png), [details](docs/screenshots/files-details.png).
 Scripts in `sim/*.txt` (progress.txt needs a large file, e.g. a 1.2 GB sparse `books/Atlas.cbz`); run with `ROSIE_PLATFORM=sim ROSIE_SIM_ROOT=<dir with books/ and sd/>
 ROSIE_SIM_SCRIPT=sim/browse.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-files`.
 
@@ -74,3 +74,10 @@ Run `execute` on a worker thread, throttle progress redraws (e-ink; the callback
 first; show conflicts and let the user pick the policy.
 
 The icon is `icon.svg`.
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.

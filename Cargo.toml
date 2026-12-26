@@ -1,9 +1,9 @@
 [package]
 name = "rosie-files"
 version = "0.2.3"
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/tahuffman1s/rosie-files"
 
 [lib]
 path = "src/lib.rs"
@@ -14,8 +14,15 @@ path = "src/main.rs"
 
 [dependencies]
 libc = "0.2.191"
-rosie-app.workspace = true
+rosie-app = { git = "https://github.com/tahuffman1s/rosie", rev = "f7861f5" }
 
 [dev-dependencies]
 tempfile = "3"
 png = "0.18"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
