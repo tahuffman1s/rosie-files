@@ -1,6 +1,6 @@
 [package]
 name = "rosie-files"
-version = "0.2.4"
+version = "0.2.5"
 edition = "2021"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/tahuffman1s/rosie-files"
@@ -14,7 +14,7 @@ path = "src/main.rs"
 
 [dependencies]
 libc = "0.2.191"
-rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "abc613b42f15" }
+rosie-app = { git = "https://github.com/tahuffman1s/rosie-sdk", rev = "2141b4f5381c" }
 
 [dev-dependencies]
 tempfile = "3"
